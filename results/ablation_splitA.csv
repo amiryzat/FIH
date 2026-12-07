@@ -1,0 +1,10 @@
+features,model,cv_macro_f1,accuracy,macro_f1,best_params
+Colour only,SVM (RBF),0.7337771961403738,0.8051948051948052,0.7903263921984113,"{'svc__C': 10, 'svc__gamma': 'scale'}"
+Colour only,KNN,0.6669280892355917,0.6948051948051948,0.6670902219900512,"{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+Colour only,Random Forest,0.7216254001888996,0.7467532467532467,0.7271991108288346,"{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"
+Colour + texture,SVM (RBF),0.7459751456789088,0.8051948051948052,0.7890713046395454,"{'svc__C': 10, 'svc__gamma': 0.01}"
+Colour + texture,KNN,0.6723824833783643,0.7402597402597403,0.720769048057497,"{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+Colour + texture,Random Forest,0.7088514902567759,0.7727272727272727,0.754710750991581,"{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"
+All (+ shape),SVM (RBF),0.754436449024867,0.7857142857142857,0.7669944746619998,"{'svc__C': 10, 'svc__gamma': 0.01}"
+All (+ shape),KNN,0.6844247041810259,0.7337662337662337,0.712240494283838,"{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+All (+ shape),Random Forest,0.7116249593432828,0.7402597402597403,0.7211563766775715,"{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"

@@ -1,0 +1,229 @@
+{
+  "n_images": 769,
+  "class_counts": {
+    "Fresh": 216,
+    "Highly Fresh": 336,
+    "Not Fresh": 217
+  },
+  "batch_counts": {
+    "Oct": {
+      "Fresh": 80,
+      "Highly Fresh": 80,
+      "Not Fresh": 80
+    },
+    "Nov": {
+      "Fresh": 136,
+      "Highly Fresh": 256,
+      "Not Fresh": 137
+    }
+  },
+  "n_groups": 544,
+  "seg_methods": {
+    "hough+hough": 601,
+    "hough+hough+pupilcircle": 1,
+    "hough+ratio": 166,
+    "otsu+ratio": 1
+  },
+  "n_features": {
+    "All (+ shape)": 43,
+    "Colour + texture": 41,
+    "Colour only": 27
+  },
+  "splitA": {
+    "n_train": 615,
+    "n_test": 154,
+    "test_counts": {
+      "Fresh": 44,
+      "Highly Fresh": 67,
+      "Not Fresh": 43
+    },
+    "majority_baseline": 0.43506493506493504,
+    "svm_report": {
+      "Fresh": {
+        "f1-score": 0.71844660194174748,
+        "precision": 0.6271186440677966,
+        "recall": 0.84090909090909094,
+        "support": 44
+      },
+      "Highly Fresh": {
+        "f1-score": 0.83870967741935476,
+        "precision": 0.91228070175438591,
+        "recall": 0.77611940298507465,
+        "support": 67
+      },
+      "Not Fresh": {
+        "f1-score": 0.71604938271604945,
+        "precision": 0.76315789473684215,
+        "recall": 0.67441860465116277,
+        "support": 43
+      },
+      "accuracy": 0.76623376623376627,
+      "macro avg": {
+        "f1-score": 0.75773522069238386,
+        "precision": 0.76751908018634152,
+        "recall": 0.76381569951510941,
+        "support": 154
+      }
+    },
+    "ablation": [
+      {
+        "features": "Colour only",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.70567177255459557,
+        "accuracy": 0.74025974025974028,
+        "macro_f1": 0.72837759966472826,
+        "best_params": "{\"C\":10,\"ks\":5.196152422706632}"
+      },
+      {
+        "features": "Colour only",
+        "model": "KNN",
+        "cv_macro_f1": 0.61420241702888412,
+        "accuracy": 0.72077922077922074,
+        "macro_f1": 0.71097666378565261,
+        "best_params": "{\"k\":5,\"w\":\"inverse\"}"
+      },
+      {
+        "features": "Colour only",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.68894841054126266,
+        "accuracy": 0.75974025974025972,
+        "macro_f1": 0.7456462848297214,
+        "best_params": "{\"n\":500,\"leaf\":1}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.72822682717652931,
+        "accuracy": 0.7857142857142857,
+        "macro_f1": 0.77704481384271418,
+        "best_params": "{\"C\":10,\"ks\":6.4031242374328485}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "KNN",
+        "cv_macro_f1": 0.63523957480561066,
+        "accuracy": 0.75324675324675328,
+        "macro_f1": 0.74426896116149044,
+        "best_params": "{\"k\":7,\"w\":\"inverse\"}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.692125722336777,
+        "accuracy": 0.74025974025974028,
+        "macro_f1": 0.72474529385098485,
+        "best_params": "{\"n\":200,\"leaf\":1}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.73362254506322311,
+        "accuracy": 0.76623376623376627,
+        "macro_f1": 0.75773522069238386,
+        "best_params": "{\"C\":10,\"ks\":6.557438524302}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "KNN",
+        "cv_macro_f1": 0.6271835312104419,
+        "accuracy": 0.75974025974025972,
+        "macro_f1": 0.75108723509773967,
+        "best_params": "{\"k\":11,\"w\":\"inverse\"}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.70693666688232171,
+        "accuracy": 0.77922077922077926,
+        "macro_f1": 0.76271013193690929,
+        "best_params": "{\"n\":200,\"leaf\":1}"
+      }
+    ],
+    "svm_5_seeds": {
+      "accuracy": {
+        "mean": 0.75161290322580643,
+        "sd": 0.026709087554034054
+      },
+      "macro_f1": {
+        "mean": 0.74111770490143647,
+        "sd": 0.025575775216867609
+      }
+    }
+  },
+  "splitB": [
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "SVM (RBF)",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.33333333333333331,
+      "accuracy": 0.44166666666666665,
+      "macro_f1": 0.34514675435391551
+    },
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "KNN",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.33333333333333331,
+      "accuracy": 0.35833333333333334,
+      "macro_f1": 0.23188415675493504
+    },
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "Random Forest",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.33333333333333331,
+      "accuracy": 0.35,
+      "macro_f1": 0.21877193654197136
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "SVM (RBF)",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.38374291115311909,
+      "macro_f1": 0.35383287134886016
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "KNN",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.36483931947069942,
+      "macro_f1": 0.3104188233944849
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "Random Forest",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.35349716446124763,
+      "macro_f1": 0.29913687162596914
+    }
+  ],
+  "batch_check": {
+    "Fresh": {
+      "accuracy": 0.98148148148148151,
+      "majority": 0.62962962962962965
+    },
+    "Highly Fresh": {
+      "accuracy": 0.95833333333333337,
+      "majority": 0.76190476190476186
+    },
+    "Not Fresh": {
+      "accuracy": 0.95391705069124422,
+      "majority": 0.631336405529954
+    }
+  }
+}

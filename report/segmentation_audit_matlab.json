@@ -1,0 +1,2 @@
+{"n": 60, "pupil_ok": 50, "eye_ok": 47, "both_ok": 42,
+ "note": "One-person visual check of report/figures_matlab/segmentation_audit.png (tiles 0-59, files in results/matlab/segmentation_audit_sample.csv). Pupil not acceptable: 1,14,15,16,24,28,37,39,46,52. Eye circle not acceptable: 1,17,18,19,24,28,36,38,46,47,50,52,57."}

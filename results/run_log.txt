@@ -1,0 +1,124 @@
+Colour only SVM (RBF) 0.8051948051948052 0.7903263921984113
+Colour only KNN 0.6948051948051948 0.6670902219900512
+Colour only Random Forest 0.7467532467532467 0.7271991108288346
+Colour + texture SVM (RBF) 0.8051948051948052 0.7890713046395454
+Colour + texture KNN 0.7402597402597403 0.720769048057497
+Colour + texture Random Forest 0.7727272727272727 0.754710750991581
+All (+ shape) SVM (RBF) 0.7857142857142857 0.7669944746619998
+All (+ shape) KNN 0.7337662337662337 0.712240494283838
+All (+ shape) Random Forest 0.7402597402597403 0.7211563766775715
+B Nov Oct SVM (RBF) 0.375
+B Nov Oct KNN 0.3541666666666667
+B Nov Oct Random Forest 0.3375
+B Oct Nov SVM (RBF) 0.391304347826087
+B Oct Nov KNN 0.3780718336483932
+B Oct Nov Random Forest 0.3553875236294896
+{
+ "n_images": 769,
+ "class_counts": {
+  "Highly Fresh": 336,
+  "Not Fresh": 217,
+  "Fresh": 216
+ },
+ "batch_counts": {
+  "Nov": {
+   "Fresh": 136,
+   "Highly Fresh": 256,
+   "Not Fresh": 137
+  },
+  "Oct": {
+   "Fresh": 80,
+   "Highly Fresh": 80,
+   "Not Fresh": 80
+  }
+ },
+ "n_groups": 544,
+ "seg_methods": {
+  "hough+hough": 689,
+  "hough+ratio": 65,
+  "otsu+ratio": 11,
+  "otsu+hough": 3,
+  "hough+hough+pupilcircle": 1
+ },
+ "n_features": {
+  "Colour only": 27,
+  "Colour + texture": 41,
+  "All (+ shape)": 43
+ },
+ "splitB": [
+  {
+   "train": "Nov",
+   "test": "Oct",
+   "model": "SVM (RBF)",
+   "n_train": 529,
+   "n_test": 240,
+   "majority_baseline": 0.3333333333333333,
+   "accuracy": 0.375,
+   "macro_f1": 0.2744906976628822
+  },
+  {
+   "train": "Nov",
+   "test": "Oct",
+   "model": "KNN",
+   "n_train": 529,
+   "n_test": 240,
+   "majority_baseline": 0.3333333333333333,
+   "accuracy": 0.3541666666666667,
+   "macro_f1": 0.21737981128389017
+  },
+  {
+   "train": "Nov",
+   "test": "Oct",
+   "model": "Random Forest",
+   "n_train": 529,
+   "n_test": 240,
+   "majority_baseline": 0.3333333333333333,
+   "accuracy": 0.3375,
+   "macro_f1": 0.1831098003417363
+  },
+  {
+   "train": "Oct",
+   "test": "Nov",
+   "model": "SVM (RBF)",
+   "n_train": 240,
+   "n_test": 529,
+   "majority_baseline": 0.4839319470699433,
+   "accuracy": 0.391304347826087,
+   "macro_f1": 0.37778454377767434
+  },
+  {
+   "train": "Oct",
+   "test": "Nov",
+   "model": "KNN",
+   "n_train": 240,
+   "n_test": 529,
+   "majority_baseline": 0.4839319470699433,
+   "accuracy": 0.3780718336483932,
+   "macro_f1": 0.36297751674152945
+  },
+  {
+   "train": "Oct",
+   "test": "Nov",
+   "model": "Random Forest",
+   "n_train": 240,
+   "n_test": 529,
+   "majority_baseline": 0.4839319470699433,
+   "accuracy": 0.3553875236294896,
+   "macro_f1": 0.3372745628740635
+  }
+ ],
+ "batch_check": {
+  "Highly Fresh": {
+   "accuracy": 0.9612379280070238,
+   "majority": 0.7619047619047619
+  },
+  "Fresh": {
+   "accuracy": 0.9630021141649049,
+   "majority": 0.6296296296296297
+  },
+  "Not Fresh": {
+   "accuracy": 0.9676532769556025,
+   "majority": 0.631336405529954
+  }
+ }
+}

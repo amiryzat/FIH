@@ -1,0 +1,236 @@
+{
+  "n_images": 769,
+  "class_counts": {
+    "Highly Fresh": 336,
+    "Not Fresh": 217,
+    "Fresh": 216
+  },
+  "batch_counts": {
+    "Nov": {
+      "Fresh": 136,
+      "Highly Fresh": 256,
+      "Not Fresh": 137
+    },
+    "Oct": {
+      "Fresh": 80,
+      "Highly Fresh": 80,
+      "Not Fresh": 80
+    }
+  },
+  "n_groups": 544,
+  "seg_methods": {
+    "hough+hough": 689,
+    "hough+ratio": 65,
+    "otsu+ratio": 11,
+    "otsu+hough": 3,
+    "hough+hough+pupilcircle": 1
+  },
+  "n_features": {
+    "Colour only": 27,
+    "Colour + texture": 41,
+    "All (+ shape)": 43
+  },
+  "splitA": {
+    "n_train": 615,
+    "n_test": 154,
+    "test_counts": {
+      "Highly Fresh": 68,
+      "Fresh": 43,
+      "Not Fresh": 43
+    },
+    "majority_baseline": 0.44155844155844154,
+    "svm_report": {
+      "Highly Fresh": {
+        "precision": 0.8939393939393939,
+        "recall": 0.8676470588235294,
+        "f1-score": 0.8805970149253731,
+        "support": 68.0
+      },
+      "Fresh": {
+        "precision": 0.75,
+        "recall": 0.627906976744186,
+        "f1-score": 0.6835443037974683,
+        "support": 43.0
+      },
+      "Not Fresh": {
+        "precision": 0.6730769230769231,
+        "recall": 0.813953488372093,
+        "f1-score": 0.7368421052631579,
+        "support": 43.0
+      },
+      "accuracy": 0.7857142857142857,
+      "macro avg": {
+        "precision": 0.7723387723387724,
+        "recall": 0.7698358413132694,
+        "f1-score": 0.7669944746619998,
+        "support": 154.0
+      },
+      "weighted avg": {
+        "precision": 0.7920791329882239,
+        "recall": 0.7857142857142857,
+        "f1-score": 0.7854364454839758,
+        "support": 154.0
+      }
+    },
+    "ablation": [
+      {
+        "features": "Colour only",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.7337771961403738,
+        "accuracy": 0.8051948051948052,
+        "macro_f1": 0.7903263921984113,
+        "best_params": "{'svc__C': 10, 'svc__gamma': 'scale'}"
+      },
+      {
+        "features": "Colour only",
+        "model": "KNN",
+        "cv_macro_f1": 0.6669280892355917,
+        "accuracy": 0.6948051948051948,
+        "macro_f1": 0.6670902219900512,
+        "best_params": "{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+      },
+      {
+        "features": "Colour only",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.7216254001888996,
+        "accuracy": 0.7467532467532467,
+        "macro_f1": 0.7271991108288346,
+        "best_params": "{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.7459751456789088,
+        "accuracy": 0.8051948051948052,
+        "macro_f1": 0.7890713046395454,
+        "best_params": "{'svc__C': 10, 'svc__gamma': 0.01}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "KNN",
+        "cv_macro_f1": 0.6723824833783643,
+        "accuracy": 0.7402597402597403,
+        "macro_f1": 0.720769048057497,
+        "best_params": "{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+      },
+      {
+        "features": "Colour + texture",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.7088514902567759,
+        "accuracy": 0.7727272727272727,
+        "macro_f1": 0.754710750991581,
+        "best_params": "{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "SVM (RBF)",
+        "cv_macro_f1": 0.754436449024867,
+        "accuracy": 0.7857142857142857,
+        "macro_f1": 0.7669944746619998,
+        "best_params": "{'svc__C': 10, 'svc__gamma': 0.01}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "KNN",
+        "cv_macro_f1": 0.6844247041810259,
+        "accuracy": 0.7337662337662337,
+        "macro_f1": 0.712240494283838,
+        "best_params": "{'kneighborsclassifier__n_neighbors': 11, 'kneighborsclassifier__weights': 'distance'}"
+      },
+      {
+        "features": "All (+ shape)",
+        "model": "Random Forest",
+        "cv_macro_f1": 0.7116249593432828,
+        "accuracy": 0.7402597402597403,
+        "macro_f1": 0.7211563766775715,
+        "best_params": "{'randomforestclassifier__max_depth': None, 'randomforestclassifier__n_estimators': 500}"
+      }
+    ],
+    "svm_5_seeds": {
+      "accuracy": {
+        "mean": 0.7857142857142858,
+        "sd": 0.016427416416459128
+      },
+      "macro_f1": {
+        "mean": 0.7755013620334161,
+        "sd": 0.014702996642971304
+      }
+    }
+  },
+  "splitB": [
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "SVM (RBF)",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.3333333333333333,
+      "accuracy": 0.375,
+      "macro_f1": 0.2744906976628822
+    },
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "KNN",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.3333333333333333,
+      "accuracy": 0.3541666666666667,
+      "macro_f1": 0.21737981128389017
+    },
+    {
+      "train": "Nov",
+      "test": "Oct",
+      "model": "Random Forest",
+      "n_train": 529,
+      "n_test": 240,
+      "majority_baseline": 0.3333333333333333,
+      "accuracy": 0.3375,
+      "macro_f1": 0.1831098003417363
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "SVM (RBF)",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.391304347826087,
+      "macro_f1": 0.37778454377767434
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "KNN",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.3780718336483932,
+      "macro_f1": 0.36297751674152945
+    },
+    {
+      "train": "Oct",
+      "test": "Nov",
+      "model": "Random Forest",
+      "n_train": 240,
+      "n_test": 529,
+      "majority_baseline": 0.4839319470699433,
+      "accuracy": 0.3553875236294896,
+      "macro_f1": 0.3372745628740635
+    }
+  ],
+  "batch_check": {
+    "Highly Fresh": {
+      "accuracy": 0.9612379280070238,
+      "majority": 0.7619047619047619
+    },
+    "Fresh": {
+      "accuracy": 0.9630021141649049,
+      "majority": 0.6296296296296297
+    },
+    "Not Fresh": {
+      "accuracy": 0.9676532769556025,
+      "majority": 0.631336405529954
+    }
+  }
+}
